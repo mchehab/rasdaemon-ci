@@ -1,0 +1,14 @@
+{
+  "url": "https://github.com/mchehab/rasdaemon-ci/actions/runs/48793066670",
+  "conclusion": "success",
+  "created_at": "2026-12-11T13:32:43+00:00",
+  "timestamp": "20261211T133243Z",
+  "run_id": "48793066670",
+  "versions": {
+    "qemu": "v11.1.0-3700-gc63cff02c",
+    "kernel": "v7.4-rc6",
+    "rasdaemon": "v1.0.1-14-g2ef0f09"
+  },
+  "version_label": "aarch64",
+  "kind": "daily"
+}
