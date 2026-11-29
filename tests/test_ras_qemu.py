@@ -509,6 +509,28 @@ class RasQemuTest(unittest.TestCase):
                 joined,
             )
 
+    def test_injection_command_leaves_hotplug_ports_empty(self):
+        """The hotplug scenarios add their device through QMP, not at boot."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            vm = ras_qemu.VirtualMachine(
+                self.descriptor(), "x86_64", "kvm", root / "image.qcow2",
+                root, pathlib.Path(__file__).parent.parent, 10, "injection",
+            )
+            vm.overlay_path.touch()
+            vm.payload_dir.mkdir()
+            with patch.object(ras_qemu.shutil, "which",
+                              return_value="/usr/bin/qemu"):
+                command = vm.command()
+            joined = " ".join(command)
+            self.assertIn("pxb-pcie,id=ras-hp-bus,bus_nr=64,bus=pcie.0", joined)
+            for port in ("ras-hp-root", "ras-link-root"):
+                self.assertIn("pcie-root-port,id=%s,bus=ras-hp-bus" % port, joined)
+                self.assertNotIn("bus=" + port, joined)
+            ports = {scenario["arguments"]["bus"] for scenario in vm.scenarios
+                     if scenario.get("qmp") == "device_add"}
+            self.assertEqual(ports, {"ras-hp-root", "ras-link-root"})
+
     def test_injection_command_adds_blkdebug_disk(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = pathlib.Path(temporary)

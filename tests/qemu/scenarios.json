@@ -311,5 +311,34 @@
     "event": "ras/aer_event",
     "table": "aer_event",
     "producer": "ghes-aer"
+  },
+  {
+    "name": "pcie-hotplug",
+    "event": "pci/pci_hp_event",
+    "table": "pci_hp_event",
+    "qmp": "device_add",
+    "arguments": {
+      "driver": "pci-testdev",
+      "id": "ras-hp",
+      "bus": "ras-hp-root"
+    },
+    "expected": {
+      "event": "CARD_PRESENT"
+    }
+  },
+  {
+    "name": "pcie-link-hotplug",
+    "event": "pci/pcie_link_event",
+    "table": "pcie_link_event",
+    "qmp": "device_add",
+    "arguments": {
+      "driver": "pci-testdev",
+      "id": "ras-link",
+      "bus": "ras-link-root"
+    },
+    "expected": {
+      "port_type": "Root Port",
+      "reason": "Hotplug event"
+    }
   }
 ]
