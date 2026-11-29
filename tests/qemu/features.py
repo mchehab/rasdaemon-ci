@@ -41,6 +41,7 @@ FEATURES = {
     "page-isolation": ("aarch64", ["consumer-memory-ce-pfa",
                                     "consumer-memory-row-ce-pfa"]),
     "pcie-edpc": ("x86_64", ["consumer-pcie-edpc"]),
+    "pcie-link": ("x86_64", ["pcie-hotplug", "pcie-link-hotplug"]),
     "poison-page-stat": ("aarch64", ["consumer-poison-page-stat"]),
     "postgresql": ("x86_64", ["consumer-postgresql"]),
     "reri": ("riscv64", ["reri-event"]),

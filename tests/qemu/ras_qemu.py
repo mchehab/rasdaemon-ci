@@ -1075,6 +1075,12 @@ class VirtualMachine:
                 "-device", "pcie-root-port,id=ras-aer-root,bus=pcie.0,slot=4",
                 "-device",
                 "virtio-rng-pci,id=ras-aer,bus=ras-aer-root,aer=on",
+                # Empty slots for the PCIe hotplug scenarios. q35 keeps hotplug on
+                # pcie.0 for ACPI; behind an expander the guest gets native pciehp,
+                # which emits the pci_hp_event and pcie_link_event traces.
+                "-device", "pxb-pcie,id=ras-hp-bus,bus_nr=64,bus=pcie.0",
+                "-device", "pcie-root-port,id=ras-hp-root,bus=ras-hp-bus,chassis=2,slot=0",
+                "-device", "pcie-root-port,id=ras-link-root,bus=ras-hp-bus,chassis=2,slot=1",
                 "-device", "ipmi-bmc-sim,id=ras-bmc",
                 "-device", "pci-ipmi-kcs,bmc=ras-bmc,bus=pcie.0",
                 "-object", "memory-backend-file,id=ras-erst,size=0x10000,share=on,mem-path="
