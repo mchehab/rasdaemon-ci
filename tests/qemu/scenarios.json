@@ -218,18 +218,47 @@
     }
   },
   {
-    "name": "vendor-nvidia",
+    "name": "vendor-nvidia-grace",
     "event": "ras/non_standard_event",
     "table": "nvidia_ns_event",
-    "cper": {
-      "guid": "6d5244f2-2712-11ec-bea7-cb3fdb95c786",
-      "payload": "4e56000000000000000000000000000001001100020000000000000000000000"
-    },
+    "producer": "ghes-nvidia-grace",
     "expected": {
       "error_type": 1,
       "error_instance": 17,
-      "severity": 2
-    }
+      "severity": 2,
+      "number_regs": 32
+    },
+    "expected_contains": {
+      "signature": ["CMET-INFO"]
+    },
+    "registers": [
+      [4096, 1], [4104, 2], [4112, 3], [4120, 4],
+      [4128, 5], [4136, 6], [4144, 7], [4152, 8],
+      [4160, 9], [4168, 10], [4176, 11], [4184, 12],
+      [4192, 13], [4200, 14], [4208, 15], [4216, 16],
+      [4224, 17], [4232, 18], [4240, 19], [4248, 20],
+      [4256, 21], [4264, 22], [4272, 23], [4280, 24],
+      [4288, 25], [4296, 26], [4304, 27], [4312, 28],
+      [4320, 29], [4328, 30], [4336, 31], [4294971640, 8598323232]
+    ]
+  },
+  {
+    "name": "vendor-nvidia-vera",
+    "event": "ras/non_standard_event",
+    "table": "nvidia_vera_ns_event",
+    "producer": "ghes-nvidia-vera",
+    "expected": {
+      "event_type": 5,
+      "event_sub_type": 0,
+      "event_context_count": 1
+    },
+    "expected_contains": {
+      "signature": ["PCIe"]
+    },
+    "registers": [
+      [4096, 1], [4104, 2], [4112, 3], [4120, 4],
+      [4128, 5], [4136, 6], [4144, 7], [8589938744, 8], [8104, 4303355904]
+    ]
   },
   {
     "name": "vendor-yitian",

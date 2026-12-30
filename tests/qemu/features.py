@@ -36,7 +36,8 @@ FEATURES = {
     "memory-row-ce-pfa": ("aarch64", ["consumer-memory-row-ce-pfa"]),
     "mysql": ("x86_64", ["consumer-mysql"]),
     "non-standard": ("aarch64", ["ghes-pci-bus", "ghes-unknown"]),
-    "nvidia-ns-decode": ("aarch64", ["vendor-nvidia"]),
+    "nvidia-ns-decode": ("aarch64", ["vendor-nvidia-grace",
+                                     "vendor-nvidia-vera"]),
     "openbmc-unified-sel": ("aarch64", ["consumer-arm-sel", "consumer-openbmc-unified-sel"]),
     "page-isolation": ("aarch64", ["consumer-memory-ce-pfa",
                                     "consumer-memory-row-ce-pfa"]),
@@ -72,7 +73,7 @@ FEATURE_GAPS = {
     "extlog": "The producer is software-only; physical firmware EXTLOG delivery is not simulated",
     "hisi-ns-decode": "Malformed input and execution through every registered format remain untested",
     "jaguar-ns-decode": "Only Jaguar payload-0 is produced; additional payload layouts remain untested",
-    "nvidia-ns-decode": "Only one NVIDIA non-standard format is produced; broader format coverage remains untested",
+    "nvidia-ns-decode": "Vera context layouts beyond PCIe remain untested",
     "yitian-ns-decode": "Only the Yitian DDR register-dump format is produced; other event types remain untested",
 }
 

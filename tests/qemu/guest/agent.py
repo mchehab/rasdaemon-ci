@@ -680,6 +680,24 @@ def block_error_smoke(results, build, environment):
         log.close()
 
 
+def check_nvidia_registers(scenario: dict, output: str) -> None:
+    """Check the complete ordered register dump, including 64-bit values."""
+    if scenario["name"] == "vendor-nvidia-grace":
+        count = "Number of Registers: 32"
+        label, digits = "Reg", "x"
+    else:
+        count = "context[0]_entries: 9"
+        label, digits = "context[0].reg", "016x"
+
+    lines = output.splitlines()
+    registers = [line.strip() for line in lines if "reg[" in line.lower()]
+    expected = [f"{label}[{i}]: addr=0x{addr:{digits}} val=0x{val:{digits}}"
+                for i, (addr, val) in enumerate(scenario["registers"])]
+
+    if lines.count(count) != 1 or registers != expected:
+        raise RuntimeError("Unexpected NVIDIA register count or values")
+
+
 def matching_record(scenario: dict, row: dict, evidence: dict) -> bool:
     """Distinguish the injected record from empty-list and background events."""
     name = scenario["name"]
@@ -1276,6 +1294,10 @@ class RecordedScenario:
                                        f"(exit status {self.process.returncode})")
 
             self.evidence["sqlite_count"] = len(self.evidence["rows"])
+
+            if name in ("vendor-nvidia-grace", "vendor-nvidia-vera"):
+                check_nvidia_registers(self.scenario, read_text(self.paths["log"]))
+
             if self.scenario.get("producer") == "pfa":
                 output = read_text(self.paths["log"])
                 address = f"{self.evidence['physical']:#x}"
